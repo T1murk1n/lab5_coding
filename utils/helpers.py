@@ -1,13 +1,10 @@
 def text_to_binary(text):
-    """
-    Преобразование текста в двоичную строку с использованием UTF-8
-    """
+    """ Преобразование текста в двоичную строку UTF-8 """
     try:
-        # Преобразуем текст в байты используя UTF-8
         byte_data = text.encode('utf-8')
         binary_string = ""
 
-        # Каждый байт преобразуем в 8 бит
+        # Каждый байт в 8 бит
         for byte in byte_data:
             binary_string += format(byte, '08b')
 
@@ -15,13 +12,8 @@ def text_to_binary(text):
     except Exception as e:
         print(f"Ошибка преобразования текста в двоичный вид: {e}")
         return ""
-
-
 def binary_to_text(binary_string):
-    """
-        Преобразование двоичной строки обратно в текст с использованием UTF-8
-        с обработкой ошибок
-        """
+    """ Преобразование двоичной строки обратно в текст UTF-8 """
     try:
         # Проверяем, что длина двоичной строки кратна 8
         if len(binary_string) % 8 != 0:
@@ -37,7 +29,7 @@ def binary_to_text(binary_string):
                 byte_val = int(byte_str, 2)
                 byte_data.append(byte_val)
 
-        # Декодируем байты в текст используя UTF-8 с обработкой ошибок
+        # Декодируем байты в текст используя UTF-8
         return byte_data.decode('utf-8', errors='replace')
 
     except Exception as e:
@@ -54,25 +46,19 @@ def binary_to_text(binary_string):
         except:
             return "[Невозможно декодировать текст]"
 
-
 def compare_encodings(text):
-    """
-    Сравнение разных методов кодирования
-    """
+    """ Сравнение разных методов кодирования """
     print(f"\nИсходный текст: '{text}'")
 
     # UTF-8 метод
     binary_utf8 = text_to_binary(text)
     decoded_utf8 = binary_to_text(binary_utf8)
 
-
     print(f"UTF-8 бит: {len(binary_utf8)}, восстановлено: '{decoded_utf8}'")
     print(f"Тексты совпадают: {text == decoded_utf8}")
 
 def add_noise_to_binary(binary_string, p_1_to_0, p_0_to_1):
-    """
-    Добавление шума в двоичную строку
-    """
+    """ Добавление шума в двоичную строку """
     import random
     noisy_string = ""
 
@@ -93,9 +79,7 @@ def add_noise_to_binary(binary_string, p_1_to_0, p_0_to_1):
     return noisy_string
 
 def calculate_error_rate(original, noisy):
-    """
-    Расчет уровня ошибок между двумя двоичными строками
-    """
+    """ Расчет уровня ошибок между двумя двоичными строками """
     if len(original) != len(noisy):
         return 1.0  # 100% ошибка если длины не совпадают
 
@@ -107,9 +91,7 @@ def calculate_error_rate(original, noisy):
     return errors / len(original)
 
 def calculate_success_rate(original_text, decoded_text):
-    """
-    Расчет процента успешного восстановления текста
-    """
+    """ Расчет процента успешного восстановления текста """
     if not original_text or not decoded_text:
         return 0.0
 
@@ -122,12 +104,8 @@ def calculate_success_rate(original_text, decoded_text):
 
     return (correct_chars / len(original_text)) * 100
 
-# new
 def find_changed_bits(original_binary, noisy_binary):
-    """
-    Находит позиции измененных битов
-    Возвращает список индексов где биты отличаются
-    """
+    """ Находит позиции измененных битов и возвращает список индексов, где биты отличаются """
     changed_positions = []
     min_len = min(len(original_binary), len(noisy_binary))
 
@@ -137,11 +115,8 @@ def find_changed_bits(original_binary, noisy_binary):
 
     return changed_positions
 
-
 def create_highlighted_binary(binary_text, changed_positions, block_size=7):
-    """
-    Создает HTML-текст с подсветкой измененных битов
-    """
+    """ Создает HTML-текст с подсветкой измененных битов """
     if not changed_positions:
         # Если нет изменений, просто форматируем с пробелами
         formatted_text = ""
@@ -153,23 +128,19 @@ def create_highlighted_binary(binary_text, changed_positions, block_size=7):
     result = ""
     for i, bit in enumerate(binary_text):
         if i in changed_positions:
-            # Подсвечиваем измененные биты красным
+            # Подсвечиваем измененные биты
             result += f'<span style="background-color: #ffcccc; color: red; font-weight: bold;">{bit}</span>'
         else:
             result += bit
 
-        # Добавляем пробелы для читаемости (каждые 8 бит)
+        # Добавляем пробелы для читаемости (каждые block_size бит)
         if (i + 1) % block_size == 0 and i + 1 < len(binary_text):
             result += " "
 
     return result
 
-
-
 def format_binary_with_spaces(binary_text, block_size):
-    """
-    Форматирует двоичную строку с пробелами через каждые block_size бит
-    """
+    """ Форматирует двоичную строку с пробелами через каждые block_size бит """
     formatted = ""
     for i in range(0, len(binary_text), block_size):
         if i > 0:
@@ -177,18 +148,15 @@ def format_binary_with_spaces(binary_text, block_size):
         formatted += binary_text[i:i + block_size]
     return formatted
 
-
 def format_binary_by_method(binary_text, method_name, changed_positions=None):
-    """
-    Форматирует двоичный текст в зависимости от метода кодирования
-    """
+    """ Форматирует двоичный текст в зависимости от метода кодирования """
     # Определяем размер блока в зависимости от метода
     block_sizes = {
-        "hamming_simple": 7,
-        "hamming_extended": 8,  # РАСШИРЕННЫЙ ХЕММИНГ - 8 бит
+        "hamming_simple": 7,  # 4 данных + 3 контрольных
+        "hamming_extended": 8,  # 4 данных + 3 контрольных + 1 бит четности
         "parity_check": 9,  # 8 данных + 1 бит четности
         "inverse_code": 16,  # 8 данных + 8 инверсии
-        "fixed_weight": 6  # заглушка
+        "fixed_weight": 6  # каждые 2 бита данных кодируются в 6-битное слово с 3 единицами
     }
 
     block_size = block_sizes.get(method_name, 8)

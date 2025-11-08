@@ -1,5 +1,5 @@
 from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QTextEdit,
-                             QPushButton, QLabel, QGroupBox, QFrame)
+                             QPushButton, QLabel)
 from PyQt5.QtCore import pyqtSignal
 
 
@@ -35,7 +35,6 @@ class ControlPanel(QWidget):
         layout.addWidget(self.results_btn)
 
         self.setLayout(layout)
-
 
 class TextColumns(QWidget):
     def __init__(self):
@@ -94,39 +93,7 @@ class TextColumns(QWidget):
     def set_decoded_text(self, text):
         self.decoded_text.setText(text)
 
-    # ДОБАВЛЯЕМ НОВЫЙ МЕТОД ДЛЯ ПОДСВЕТКИ
     def set_noisy_text_with_highlight(self, binary_text, changed_positions, method_name=None):
-        # """Устанавливает зашумленный текст с подсветкой измененных битов"""
-        # from utils.helpers import create_highlighted_binary
-        #
-        # # Определяем размер блока в зависимости от метода
-        # block_size = 7  # По умолчанию для Хемминга
-        # if method_name == "parity_check":
-        #     block_size = 9  # 8 данных + 1 бит четности
-        # elif method_name == "hamming_simple":
-        #     block_size = 7
-        #
-        # if changed_positions:
-        #     html_text = create_highlighted_binary(binary_text, changed_positions)
-        #     # Добавляем заголовок с информацией об ошибках
-        #     html_with_header = f"""
-        #     <div style="margin-bottom: 10px; color: #666;">
-        #         <b>Изменено битов:</b> {len(changed_positions)}
-        #         ({len(changed_positions) / len(binary_text) * 100:.2f}%)<br>
-        #         <span style="background-color: #ffcccc; color: red; font-weight: bold;">■</span> - измененные биты
-        #     </div>
-        #     <div style="font-family: monospace; font-size: 12px; line-height: 1.4;">
-        #         {html_text}
-        #     </div>
-        #     """
-        #     self.noisy_text.setHtml(html_with_header)
-        # else:
-        #     # Если нет изменений, показываем обычный текст
-        #     formatted_text = ""
-        #     for i in range(0, len(binary_text), 8):
-        #         if i + 8 <= len(binary_text):
-        #             formatted_text += binary_text[i:i + 8] + " "
-        #     self.noisy_text.setText(formatted_text.strip())
         """Устанавливает зашумленный текст с подсветкой и правильным форматированием"""
         from utils.helpers import format_binary_by_method
 
@@ -136,7 +103,7 @@ class TextColumns(QWidget):
             # Определяем размер блока для отображения в заголовке
             block_sizes = {
                 "hamming_simple": 7,
-                "hamming_extended": 8,  # РАСШИРЕННЫЙ ХЕММИНГ - 8 бит
+                "hamming_extended": 8,
                 "parity_check": 9,
                 "inverse_code": 16,
                 "fixed_weight": 6

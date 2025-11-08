@@ -1,9 +1,7 @@
 import os
 
 def read_file(filepath):
-    """
-    Чтение текста из файла
-    """
+    """ Чтение текста из файла """
     try:
         with open(filepath, 'r', encoding='utf-8') as file:
             return file.read()
@@ -20,9 +18,7 @@ def read_file(filepath):
 
 
 def write_file(filepath, content):
-    """
-    Запись текста в файл
-    """
+    """ Запись текста в файл """
     try:
         with open(filepath, 'w', encoding='utf-8') as file:
             file.write(content)
@@ -33,13 +29,10 @@ def write_file(filepath, content):
 
 
 def get_sample_texts():
-    """
-    Получение примеров текстов из папки data/sample_texts
-    """
+    """ Получение примеров текстов из папки data/sample_texts """
     sample_texts = []
     sample_dir = "data/sample_texts"
 
-    #
     if os.path.exists(sample_dir):
         for filename in os.listdir(sample_dir):
             if filename.endswith('.txt'):

@@ -1,7 +1,7 @@
 from PyQt5.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QPushButton,
                              QLabel, QTextEdit, QRadioButton, QButtonGroup,
-                             QGroupBox, QDoubleSpinBox, QTableWidget,
-                             QTableWidgetItem, QTabWidget, QApplication, QWidget,
+                             QDoubleSpinBox, QTableWidget,
+                             QTableWidgetItem, QTabWidget, QWidget,
                              QFileDialog, QMessageBox, QListWidget)
 from PyQt5.QtCore import Qt
 import matplotlib.pyplot as plt
@@ -94,7 +94,7 @@ class DataInputDialog(QDialog):
         self.file_radio.toggled.connect(self.update_ui_visibility)
 
     def update_ui_visibility(self):
-        """Обновляет видимость элементов в зависимости от выбранного режима"""
+        """ Обновляет видимость элементов в зависимости от выбранного режима """
         is_keyboard = self.keyboard_radio.isChecked()
         is_file = self.file_radio.isChecked()
         is_stats = self.add_stats_radio.isChecked() or self.new_stats_radio.isChecked()
@@ -109,7 +109,7 @@ class DataInputDialog(QDialog):
         self.sample_list.setVisible(is_file)
 
     def load_sample_texts(self):
-        """Загрузка примеров текстов"""
+        """ Загрузка примеров текстов """
         sample_texts = get_sample_texts()
         self.sample_list.clear()
         self.sample_data = sample_texts
@@ -120,7 +120,7 @@ class DataInputDialog(QDialog):
             self.sample_list.addItem(display_text)
 
     def select_file(self):
-        """Выбор файла через диалог"""
+        """ Выбор файла через диалог """
         filepath, _ = QFileDialog.getOpenFileName(
             self,
             "Выберите текстовый файл",
@@ -147,7 +147,7 @@ class DataInputDialog(QDialog):
                 QMessageBox.warning(self, "Ошибка", "Не удалось прочитать файл или файл пустой")
 
     def on_sample_selected(self, item):
-        """Обработчик выбора примера текста"""
+        """ Обработчик выбора примера текста """
         if hasattr(self, 'sample_data'):
             index = self.sample_list.currentRow()
             if 0 <= index < len(self.sample_data):
@@ -164,29 +164,6 @@ class DataInputDialog(QDialog):
                                         f"Размер: {len(sample['content'])} символов\n\n"
                                         f"Превью:\n{preview}")
 
-    # def accept(self):
-    #     if self.keyboard_radio.isChecked():
-    #         self.selected_action = "keyboard"
-    #         self.data = self.text_edit.toPlainText()
-    #         if not self.data.strip():
-    #             QMessageBox.warning(self, "Предупреждение", "Введите текст!")
-    #             return
-    #
-    #     elif self.file_radio.isChecked():
-    #         self.selected_action = "file"
-    #         if not self.data:
-    #             QMessageBox.warning(self, "Предупреждение",
-    #                                 "Выберите файл или пример текста!")
-    #             return
-    #
-    #     elif self.add_stats_radio.isChecked():
-    #         self.selected_action = "add_stats"
-    #     elif self.new_stats_radio.isChecked():
-    #         self.selected_action = "new_stats"
-    #
-    #     super().accept()
-
-    # В методе accept класса DataInputDialog, добавьте:
     def accept(self):
         if self.keyboard_radio.isChecked():
             self.selected_action = "keyboard"
@@ -204,14 +181,14 @@ class DataInputDialog(QDialog):
 
         elif self.add_stats_radio.isChecked():
             self.selected_action = "add_stats"
-            # Можно добавить информативное сообщение
+            # информативное сообщение
             QMessageBox.information(self, "Импорт статистики",
                                     "Вы выбрали дополнение базы статистики.\n"
                                     "В следующем окне выберите файл базы данных для импорта.")
 
         elif self.new_stats_radio.isChecked():
             self.selected_action = "new_stats"
-            # Можно добавить информативное сообщение
+            # информативное сообщение
             QMessageBox.information(self, "Новая база статистики",
                                     "Вы выбрали создание новой базы статистики.\n"
                                     "Текущие данные будут сохранены в резервную копию.")
@@ -220,7 +197,6 @@ class DataInputDialog(QDialog):
 
     def get_selected_action(self):
         return self.selected_action, self.data
-
 
 class MethodSelectionDialog(QDialog):
     def __init__(self, parent=None):
@@ -251,7 +227,7 @@ class MethodSelectionDialog(QDialog):
             self.methods_group.addButton(radio)
             layout.addWidget(radio)
 
-        # Выбираем первый метод по умолчанию
+        # Выбираем первый метод по умолчанию если ничего не выбрано
         if methods:
             self.methods_group.buttons()[0].setChecked(True)
 
@@ -337,7 +313,6 @@ class NoiseLevelDialog(QDialog):
     def get_noise_levels(self):
         return self.p_1_to_0, self.p_0_to_1
 
-
 class StatisticsDialog(QDialog):
     def __init__(self, stats_manager, parent=None):
         super().__init__(parent)
@@ -362,7 +337,7 @@ class StatisticsDialog(QDialog):
 
         # Таблица статистики
         self.table = QTableWidget()
-        self.table.setColumnCount(6)  # Увеличим количество колонок
+        self.table.setColumnCount(6)
         self.table.setHorizontalHeaderLabels([
             "Метод", "Шум 1→0 %", "Шум 0→1 %", "Успешность %",
             "Ошибки %", "Длина закод."
@@ -466,7 +441,7 @@ class GraphDialog(QDialog):
         self.plot_graphs()
 
     def plot_graphs(self):
-        """Построение всех графиков на основе реальных данных"""
+        """ Построение всех графиков на основе реальных данных """
         stats = self.stats_manager.get_statistics()
 
         if not stats:
@@ -478,7 +453,7 @@ class GraphDialog(QDialog):
         self.plot_efficiency_graph(stats)
 
     def plot_success_graph(self, stats):
-        """График успешности декодирования от уровня шума"""
+        """ График успешности декодирования от уровня шума """
         ax = self.success_canvas.figure.add_subplot(111)
         ax.clear()
 
@@ -523,7 +498,7 @@ class GraphDialog(QDialog):
         self.success_canvas.draw()
 
     def plot_redundancy_graph(self, stats):
-        """График избыточности кодов"""
+        """ График избыточности кодов """
         ax = self.redundancy_canvas.figure.add_subplot(111)
         ax.clear()
 
@@ -582,7 +557,7 @@ class GraphDialog(QDialog):
         self.redundancy_canvas.draw()
 
     def plot_efficiency_graph(self, stats):
-        """График эффективности методов"""
+        """ График эффективности методов """
         ax = self.efficiency_canvas.figure.add_subplot(111)
         ax.clear()
 
@@ -644,7 +619,7 @@ class GraphDialog(QDialog):
         self.efficiency_canvas.draw()
 
     def _plot_empty_graphs(self):
-        """Отображение пустых графиков при отсутствии данных"""
+        """ Отображение пустых графиков при отсутствии данных """
         for canvas in [self.success_canvas, self.redundancy_canvas, self.efficiency_canvas]:
             ax = canvas.figure.add_subplot(111)
             ax.clear()

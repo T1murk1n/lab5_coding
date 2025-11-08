@@ -1,183 +1,17 @@
-# import sqlite3
-# import os
-# import shutil
-# from datetime import datetime
-#
-#
-# class StatisticsManager:
-#     """Менеджер статистики для хранения результатов экспериментов"""
-#
-#     def __init__(self):
-#         self.db_path = "data/statistics.db"
-#         self.init_database()
-#
-#     def init_database(self):
-#         """Инициализация базы данных"""
-#         os.makedirs('data', exist_ok=True)
-#
-#         conn = sqlite3.connect(self.db_path)
-#         cursor = conn.cursor()
-#
-#         # Создание таблицы для экспериментов
-#         cursor.execute('''
-#             CREATE TABLE IF NOT EXISTS experiments (
-#                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-#                 timestamp TEXT NOT NULL,
-#                 method TEXT NOT NULL,
-#                 noise_level_1_to_0 REAL NOT NULL,
-#                 noise_level_0_to_1 REAL NOT NULL,
-#                 original_length INTEGER NOT NULL,
-#                 encoded_length INTEGER NOT NULL,
-#                 error_rate REAL NOT NULL,
-#                 success_rate REAL NOT NULL,
-#                 time_encoding REAL NOT NULL,
-#                 time_decoding REAL NOT NULL
-#             )
-#         ''')
-#
-#         conn.commit()
-#         conn.close()
-#         print("База данных статистики инициализирована")
-#
-#     def add_experiment(self, method, noise_1_to_0, noise_0_to_1, original_length,
-#                        encoded_length, error_rate, success_rate, time_encoding, time_decoding):
-#         """Добавление эксперимента в базу"""
-#         conn = sqlite3.connect(self.db_path)
-#         cursor = conn.cursor()
-#
-#         timestamp = datetime.now().isoformat()
-#
-#         cursor.execute('''
-#             INSERT INTO experiments
-#             (timestamp, method, noise_level_1_to_0, noise_level_0_to_1,
-#              original_length, encoded_length, error_rate, success_rate,
-#              time_encoding, time_decoding)
-#             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-#         ''', (timestamp, method, noise_1_to_0, noise_0_to_1, original_length,
-#               encoded_length, error_rate, success_rate, time_encoding, time_decoding))
-#
-#         conn.commit()
-#         conn.close()
-#
-#         print(f"Эксперимент добавлен в статистику: {method}, шум=({noise_1_to_0}, {noise_0_to_1})")
-#
-#     def get_statistics(self, method=None):
-#         """Получение статистики"""
-#         print(f"StatisticsManager: получение статистики для метода: {method}")  # ОТЛАДКА
-#
-#         conn = sqlite3.connect(self.db_path)
-#         cursor = conn.cursor()
-#
-#         try:
-#             if method:
-#                 cursor.execute('''
-#                     SELECT timestamp, method, noise_level_1_to_0, noise_level_0_to_1,
-#                            original_length, encoded_length, error_rate, success_rate,
-#                            time_encoding, time_decoding
-#                     FROM experiments
-#                     WHERE method = ?
-#                     ORDER BY timestamp
-#                 ''', (method,))
-#             else:
-#                 cursor.execute('''
-#                     SELECT timestamp, method, noise_level_1_to_0, noise_level_0_to_1,
-#                            original_length, encoded_length, error_rate, success_rate,
-#                            time_encoding, time_decoding
-#                     FROM experiments
-#                     ORDER BY timestamp
-#                 ''')
-#
-#             results = []
-#             rows = cursor.fetchall()
-#             print(f"StatisticsManager: найдено {len(rows)} записей в базе")  # ОТЛАДКА
-#
-#             for i, row in enumerate(rows):
-#                 print(f"StatisticsManager: обработка строки {i}: {row}")  # ОТЛАДКА
-#                 results.append({
-#                     'timestamp': row[0],
-#                     'method': row[1],
-#                     'noise_1_to_0': row[2],
-#                     'noise_0_to_1': row[3],
-#                     'original_length': row[4],
-#                     'encoded_length': row[5],
-#                     'error_rate': row[6],
-#                     'success_rate': row[7],
-#                     'time_encoding': row[8],
-#                     'time_decoding': row[9]
-#                 })
-#
-#             conn.close()
-#             return results
-#
-#         except Exception as e:
-#             print(f"StatisticsManager: ОШИБКА при получении статистики: {e}")  # ОТЛАДКА
-#             conn.close()
-#             return []
-#
-#     def create_new_database(self):
-#         """Создание новой базы статистики"""
-#         if os.path.exists(self.db_path):
-#             os.remove(self.db_path)
-#         self.init_database()
-#         print("Создана новая база статистики")
-#
-#     def clear_statistics(self):
-#         """Очистка статистики"""
-#         conn = sqlite3.connect(self.db_path)
-#         cursor = conn.cursor()
-#
-#         cursor.execute('DELETE FROM experiments')
-#         conn.commit()
-#         conn.close()
-#
-#         print("Статистика очищена")
-#
-#     def get_methods_comparison(self):
-#         """Получение сравнения методов для построения графиков"""
-#         conn = sqlite3.connect(self.db_path)
-#         cursor = conn.cursor()
-#
-#         cursor.execute('''
-#             SELECT method,
-#                    AVG(noise_level_1_to_0 + noise_level_0_to_1) as avg_noise,
-#                    AVG(success_rate) as avg_success,
-#                    AVG(error_rate) as avg_error,
-#                    AVG(time_encoding) as avg_time_enc,
-#                    AVG(time_decoding) as avg_time_dec
-#             FROM experiments
-#             GROUP BY method
-#         ''')
-#
-#         comparison = []
-#         for row in cursor.fetchall():
-#             comparison.append({
-#                 'method': row[0],
-#                 'avg_noise': row[1],
-#                 'avg_success': row[2],
-#                 'avg_error': row[3],
-#                 'avg_time_enc': row[4],
-#                 'avg_time_dec': row[5]
-#             })
-#
-#         conn.close()
-#         return comparison
-
-
 import sqlite3
 import os
 import shutil
 from datetime import datetime
 
-
 class StatisticsManager:
-    """Менеджер статистики для хранения результатов экспериментов"""
+    """ Менеджер статистики для хранения результатов экспериментов """
 
     def __init__(self):
         self.db_path = "data/statistics.db"
         self.init_database()
 
     def init_database(self):
-        """Инициализация базы данных"""
+        """ Инициализация базы данных """
         os.makedirs('data', exist_ok=True)
 
         conn = sqlite3.connect(self.db_path)
@@ -206,7 +40,7 @@ class StatisticsManager:
 
     def add_experiment(self, method, noise_1_to_0, noise_0_to_1, original_length,
                        encoded_length, error_rate, success_rate, time_encoding, time_decoding):
-        """Добавление эксперимента в базу"""
+        """ Добавление эксперимента в базу """
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 
@@ -223,13 +57,10 @@ class StatisticsManager:
 
         conn.commit()
         conn.close()
-
         print(f"Эксперимент добавлен в статистику: {method}, шум=({noise_1_to_0}, {noise_0_to_1})")
 
     def get_statistics(self, method=None):
-        """Получение статистики"""
-        print(f"StatisticsManager: получение статистики для метода: {method}")  # ОТЛАДКА
-
+        """ Получение статистики """
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 
@@ -254,10 +85,8 @@ class StatisticsManager:
 
             results = []
             rows = cursor.fetchall()
-            print(f"StatisticsManager: найдено {len(rows)} записей в базе")  # ОТЛАДКА
 
             for i, row in enumerate(rows):
-                print(f"StatisticsManager: обработка строки {i}: {row}")  # ОТЛАДКА
                 results.append({
                     'timestamp': row[0],
                     'method': row[1],
@@ -275,12 +104,11 @@ class StatisticsManager:
             return results
 
         except Exception as e:
-            print(f"StatisticsManager: ОШИБКА при получении статистики: {e}")  # ОТЛАДКА
             conn.close()
             return []
 
     def create_new_database(self):
-        """Создание новой базы статистики"""
+        """ Создание новой базы статистики """
         try:
             # Создаем резервную копию старой базы
             backup_path = f"data/statistics_backup_{datetime.now().strftime('%Y%m%d_%H%M%S')}.db"
@@ -300,18 +128,17 @@ class StatisticsManager:
             return False, f"Ошибка: {str(e)}"
 
     def clear_statistics(self):
-        """Очистка статистики"""
+        """ Очистка статистики """
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 
         cursor.execute('DELETE FROM experiments')
         conn.commit()
         conn.close()
-
         print("Статистика очищена")
 
     def import_from_file(self, file_path):
-        """Импорт данных из другой базы SQLite"""
+        """ Импорт данных из другой базы SQLite """
         try:
             if not os.path.exists(file_path):
                 return False, "Файл не найден"
@@ -364,7 +191,7 @@ class StatisticsManager:
             return False, f"Ошибка импорта: {str(e)}"
 
     def get_methods_comparison(self):
-        """Получение сравнения методов для построения графиков"""
+        """ Получение сравнения методов для построения графиков """
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 

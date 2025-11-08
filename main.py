@@ -3,7 +3,6 @@ import os
 from PyQt5.QtWidgets import QApplication
 from core.app import CodingApp
 
-
 def main():
     # Создаем папки если их нет
     os.makedirs('data/sample_texts', exist_ok=True)
@@ -18,7 +17,6 @@ def main():
     window = CodingApp()
     window.show()
     sys.exit(app.exec_())
-
 
 if __name__ == '__main__':
     main()

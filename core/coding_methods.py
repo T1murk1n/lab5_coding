@@ -2,13 +2,12 @@ import time
 from utils.helpers import (text_to_binary, binary_to_text, add_noise_to_binary, calculate_error_rate,
                            calculate_success_rate, calculate_success_rate, find_changed_bits)
 
-
 class CodingMethods:
-    """Класс с методами кодирования"""
+    """ Класс с методами кодирования """
 
     @staticmethod
     def hamming_simple(text):
-        """Простой метод Хемминга (7,4)"""
+        """ Простой метод Хемминга (7,4) """
         print(f"Кодирование простым методом Хемминга: {text[:50]}...")
 
         # Преобразуем текст в двоичную строку
@@ -41,12 +40,7 @@ class CodingMethods:
 
     @staticmethod
     def hamming_extended(text):
-        # """Расширенный метод Хемминга - ЗАГЛУШКА"""
-        # print(f"Кодирование расширенным методом Хемминга: {text[:50]}...")
-        # binary = text_to_binary(text)
-        # # Заглушка
-        # return binary
-        """Расширенный метод Хемминга (8,4) - РЕАЛЬНАЯ РЕАЛИЗАЦИЯ"""
+        """ Расширенный метод Хемминга (8,4) """
         print(f"Кодирование расширенным методом Хемминга: {text[:50]}...")
 
         # Преобразуем текст в двоичную строку
@@ -88,12 +82,7 @@ class CodingMethods:
 
     @staticmethod
     def parity_check(text):
-        # """Код с проверкой на четность - ЗАГЛУШКА"""
-        # print(f"Кодирование с проверкой на четность: {text[:50]}...")
-        # binary = text_to_binary(text)
-        # # Заглушка
-        # return binary
-        """Код с проверкой на четность - РЕАЛЬНАЯ РЕАЛИЗАЦИЯ"""
+        """ Код с проверкой на четность """
         print(f"Кодирование с проверкой на четность: {text[:50]}...")
 
         # Преобразуем текст в двоичную строку
@@ -124,31 +113,7 @@ class CodingMethods:
 
     @staticmethod
     def inverse_code(text):
-        # """Инверсный код - РЕАЛЬНАЯ РЕАЛИЗАЦИЯ"""
-        # print(f"Кодирование инверсным кодом: {text[:50]}...")
-        #
-        # # Преобразуем текст в двоичную строку
-        # binary = text_to_binary(text)
-        # print(f"Исходная двоичная длина: {len(binary)} бит")
-        #
-        # # Кодируем инверсным кодом: для каждого байта добавляем его инверсию
-        # encoded_bits = ""
-        # for i in range(0, len(binary), 8):
-        #     byte = binary[i:i + 8]
-        #     if len(byte) == 8:
-        #         # Добавляем оригинальный байт и его инверсию
-        #         inverted_byte = ''.join('1' if bit == '0' else '0' for bit in byte)
-        #         encoded_bits += byte + inverted_byte
-        #     elif len(byte) > 0:
-        #         # Обработка неполного байта в конце
-        #         padded_byte = byte + '0' * (8 - len(byte))
-        #         inverted_byte = ''.join('1' if bit == '0' else '0' for bit in padded_byte)
-        #         encoded_bits += padded_byte + inverted_byte
-        #
-        # print(f"Закодированная длина: {len(encoded_bits)} бит")
-        # print(f"Коэффициент избыточности: {len(encoded_bits) / len(binary):.2f}")
-        # return encoded_bits
-        """Инверсный код - УЛУЧШЕННАЯ РЕАЛИЗАЦИЯ"""
+        """ Инверсный код """
         print(f"Кодирование инверсным кодом: {text[:50]}...")
 
         # Преобразуем текст в двоичную строку
@@ -173,15 +138,9 @@ class CodingMethods:
         print(f"Коэффициент избыточности: {len(encoded_bits) / len(binary):.2f}")
         return encoded_bits
 
-
     @staticmethod
     def fixed_weight(text):
-        # """Код фиксированного веса - ЗАГЛУШКА"""
-        # print(f"Кодирование кодом фиксированного веса: {text[:50]}...")
-        # binary = text_to_binary(text)
-        # # Заглушка
-        # return binary
-        """Код фиксированного веса (3 из 6) - РЕАЛЬНАЯ РЕАЛИЗАЦИЯ"""
+        """ Код фиксированного веса (3 из 6) """
         print(f"Кодирование кодом фиксированного веса: {text[:50]}...")
 
         # Преобразуем текст в двоичную строку
@@ -195,9 +154,9 @@ class CodingMethods:
         # Таблица кодирования для кода 3 из 6
         encoding_table = {
             '00': '000111',  # вес = 3
-            '01': '001011',  # вес = 3
-            '10': '001101',  # вес = 3
-            '11': '001110',  # вес = 3
+            '01': '001011',
+            '10': '001101',
+            '11': '001110',
         }
 
         # Дополняем бинарную строку до кратности 2
@@ -215,7 +174,7 @@ class CodingMethods:
 
     @staticmethod
     def add_noise(binary_text, p_1_to_0, p_0_to_1):
-        """Добавление шума в двоичный текст с возвратом информации об изменениях"""
+        """ Добавление шума в двоичный текст с возвратом информации об изменениях """
         print(f"Добавление шума: 1->0={p_1_to_0}, 0->1={p_0_to_1}")
 
         from utils.helpers import add_noise_to_binary, find_changed_bits
@@ -232,7 +191,7 @@ class CodingMethods:
 
     @staticmethod
     def decode_hamming_simple(noisy_binary):
-        """Декодирование простым методом Хемминга - РЕАЛЬНАЯ РЕАЛИЗАЦИЯ"""
+        """ Декодирование простым методом Хемминга """
         print("Декодирование простым методом Хемминга")
 
         decoded_bits = ""
@@ -272,10 +231,7 @@ class CodingMethods:
 
     @staticmethod
     def decode_hamming_extended(noisy_binary):
-        # """Декодирование расширенным методом Хемминга - ЗАГЛУШКА"""
-        # print("Декодирование расширенным методом Хемминга")
-        # return binary_to_text(noisy_binary)
-        """Декодирование расширенным методом Хемминга - РЕАЛЬНАЯ РЕАЛИЗАЦИЯ"""
+        """ Декодирование расширенным методом Хемминга """
         print("Декодирование расширенным методом Хемминга")
 
         decoded_bits = ""
@@ -361,7 +317,7 @@ class CodingMethods:
 
     @staticmethod
     def decode_parity_check(noisy_binary):
-        """Декодирование с проверкой на четность - РЕАЛЬНАЯ РЕАЛИЗАЦИЯ"""
+        """ Декодирование с проверкой на четность """
         print("Декодирование с проверкой на четность")
 
         decoded_bits = ""
@@ -386,14 +342,10 @@ class CodingMethods:
                 if received_parity != computed_parity:
                     detected_errors += 1
                     error_details.append(f"Блок {block_num // 9}: обнаружена ошибка, но исправить невозможно")
-                    # В обычном коде с проверкой на четности мы не можем исправить ошибку,
-                    # только обнаружить. Но давай добавим базовую попытку коррекции.
 
-                    # Попытка исправления: если ошибка одна, мы можем попытаться найти и исправить
-                    # Это не всегда будет работать правильно, но для демонстрации
+                    # базовая попытка коррекции
                     if detected_errors <= 3:  # Ограничим количество попыток исправления
-                        # Простая эвристика: если ошибка обнаружена, попробуем инвертировать
-                        # самый младший бит (часто ошибки происходят в младших битах)
+                        # если ошибка обнаружена, попробуем инвертировать самый младший бит
                         corrected_bits = list(data_bits)
                         corrected_bits[-1] = '1' if corrected_bits[-1] == '0' else '0'
                         data_bits = ''.join(corrected_bits)
@@ -415,74 +367,7 @@ class CodingMethods:
 
     @staticmethod
     def decode_inverse_code(noisy_binary):
-        # """Декодирование инверсного кода - РЕАЛЬНАЯ РЕАЛИЗАЦИЯ"""
-        # print("Декодирование инверсного кода")
-        #
-        # decoded_bits = ""
-        # corrected_errors = 0
-        # detected_errors = 0
-        # error_details = []
-        #
-        # for block_num in range(0, len(noisy_binary), 16):
-        #     if block_num + 16 > len(noisy_binary):
-        #         break
-        #
-        #     # Берем 16 бит (8 бит данных + 8 бит инверсии)
-        #     chunk = noisy_binary[block_num:block_num + 16]
-        #     if len(chunk) == 16:
-        #         original_bits = chunk[:8]
-        #         inverted_bits = chunk[8:16]
-        #
-        #         # Проверяем, являются ли биты инверсией друг друга
-        #         is_proper_inverse = True
-        #         for i in range(8):
-        #             if original_bits[i] == inverted_bits[i]:
-        #                 is_proper_inverse = False
-        #                 break
-        #
-        #         if is_proper_inverse:
-        #             # Все правильно - используем оригинальные биты
-        #             decoded_bits += original_bits
-        #         else:
-        #             detected_errors += 1
-        #
-        #             # Попытка восстановления: подсчитываем различия
-        #             differences = 0
-        #             for i in range(8):
-        #                 if original_bits[i] == inverted_bits[i]:
-        #                     differences += 1
-        #
-        #             # Если различий немного, пытаемся восстановить
-        #             if differences <= 2:
-        #                 # Восстанавливаем по большинству
-        #                 recovered_bits = ""
-        #                 for i in range(8):
-        #                     if original_bits[i] != inverted_bits[i]:
-        #                         # Если биты разные, используем оригинальный (предполагаем, что инверсный испорчен)
-        #                         recovered_bits += original_bits[i]
-        #                     else:
-        #                         # Если биты одинаковые - это ошибка, инвертируем
-        #                         recovered_bits = '1' if original_bits[i] == '0' else '0'
-        #
-        #                 decoded_bits += recovered_bits
-        #                 corrected_errors += 1
-        #                 error_details.append(f"Блок {block_num // 16}: восстановлено ({differences} различий)")
-        #             else:
-        #                 # Слишком много ошибок - используем оригинальные биты
-        #                 decoded_bits += original_bits
-        #                 error_details.append(f"Блок {block_num // 16}: слишком много ошибок ({differences} различий)")
-        #
-        # # Выводим диагностику
-        # print(f"Обнаружено ошибок: {detected_errors}")
-        # print(f"Восстановлено блоков: {corrected_errors}")
-        # for detail in error_details[:5]:
-        #     print(detail)
-        # if len(error_details) > 5:
-        #     print(f"... и еще {len(error_details) - 5} блоков с ошибками")
-        #
-        # # Преобразуем обратно в текст
-        # return binary_to_text(decoded_bits)
-        """Декодирование инверсного кода - ИСПРАВЛЕННАЯ РЕАЛИЗАЦИЯ"""
+        """ Декодирование инверсного кода """
         print("Декодирование инверсного кода")
 
         decoded_bits = ""
@@ -522,14 +407,11 @@ class CodingMethods:
                 recovered_bits = ""
                 for i in range(8):
                     if original_bits[i] != inverted_bits[i]:
-                        # Бит и его инверсия разные - скорее всего один из них правильный
-                        # Предполагаем, что оригинальный бит более надежен
+                        # Бит и его инверсия разные - скорее всего один из них правильный, предполагаем, что оригинальный бит более надежен
                         recovered_bits += original_bits[i]
                     else:
-                        # Бит и его инверсия одинаковые - это ошибка в обоих
-                        # В этом случае мы не можем надежно восстановить, используем оригинал
+                        # Бит и его инверсия одинаковые - это ошибка в обоих, тогда мы не можем надежно восстановить, используем оригинал
                         recovered_bits += original_bits[i]
-                        # Можно было бы использовать более сложную логику, но для простоты оставляем так
 
                 decoded_bits += recovered_bits
                 corrected_errors += 1
@@ -552,10 +434,7 @@ class CodingMethods:
 
     @staticmethod
     def decode_fixed_weight(noisy_binary):
-        # """Декодирование кодом фиксированного веса - ЗАГЛУШКА"""
-        # print("Декодирование кодом фиксированного веса")
-        # return binary_to_text(noisy_binary)
-        """Декодирование кода фиксированного веса - РЕАЛЬНАЯ РЕАЛИЗАЦИЯ"""
+        """ Декодирование кода фиксированного веса """
         print("Декодирование кода фиксированного веса")
 
         decoded_bits = ""
@@ -577,7 +456,6 @@ class CodingMethods:
 
             # Берем 6 бит кодового слова
             codeword = noisy_binary[block_num:block_num + 6]
-
             # Проверяем вес кодового слова (количество единиц)
             weight = codeword.count('1')
 
@@ -618,7 +496,7 @@ class CodingMethods:
 
     @staticmethod
     def _find_closest_codeword(received_word, valid_codewords):
-        """Находит ближайшее допустимое кодовое слово по расстоянию Хэмминга"""
+        """ Находит ближайшее допустимое кодовое слово по расстоянию Хэмминга """
         min_distance = float('inf')
         closest_word = None
 
